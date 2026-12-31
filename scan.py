@@ -186,7 +186,8 @@ async def main():
         cf_candidates = []
         for city, nets in groups.items():
             hot = city in ("Tokyo", "Osaka", "Singapore", "Hong Kong", "Taipei", "Seoul", "Jakarta")
-            cf_candidates += [(ip, city) for ip in sample(nets, 600 if hot else 200)]
+            for net in random.sample(nets, min(len(nets), 20 if hot else 5)):
+                cf_candidates += [(ip, city) for ip in sample([net], 100)]
         print(f"cloudflare cities: {len(groups)}")
         seen = set()
         cf_candidates = [(ip, c) for ip, c in cf_candidates if not (ip in seen or seen.add(ip))]
