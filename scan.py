@@ -185,15 +185,15 @@ async def main():
                 groups[row[3].strip() or row[1].strip()].append(net)
         cf_candidates = []
         for city, nets in groups.items():
-            hot = city in ("Tokyo", "Osaka", "Singapore", "Hong Kong", "Taipei", "Seoul", "Jakarta")
-            for net in random.sample(nets, min(len(nets), 20 if hot else 5)):
-                cf_candidates += [(ip, city) for ip in sample([net], 100)]
+            for net in nets:
+                cf_candidates += [(str(net.network_address + i), city) for i in range(1, net.num_addresses - 1)]
         print(f"cloudflare cities: {len(groups)}")
         seen = set()
         cf_candidates = [(ip, c) for ip, c in cf_candidates if not (ip in seen or seen.add(ip))]
         random.shuffle(cf_candidates)
         print(f"cloudflare candidates: {len(cf_candidates)}")
-        cf_results = await asyncio.gather(*[check(ip, sem) for ip, _ in cf_candidates])
+        cf_sem = asyncio.Semaphore(1000)
+        cf_results = await asyncio.gather(*[check(ip, cf_sem) for ip, _ in cf_candidates])
         city_of = dict(cf_candidates)
         per_city = collections.Counter()
         cf_good = []
