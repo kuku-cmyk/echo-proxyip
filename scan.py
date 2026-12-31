@@ -171,7 +171,11 @@ async def main():
             kind = "v6" if ":" in r["egress"] else "v4"
             f.write(f"{r['ip']}:443#{r['region']}-{r['colo']}-{kind}\n")
     print(f"qualified: {len(good)}")
-    # Cloudflare internal ranges (AS13335): usable as ProxyIP with WARP egress.
+    # Cloudflare official ProxyIP: long-lived, rescan weekly only.
+    import datetime as _dt
+    if _dt.date.today().toordinal() % 7 != 0:
+        print("cloudflare: skipped (weekly)")
+        return
     try:
         groups = collections.defaultdict(list)
         for row in csv.reader(io.StringIO(fetch("https://api.cloudflare.com/local-ip-ranges.csv"))):
