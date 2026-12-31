@@ -138,12 +138,22 @@ async def main():
             groups, per = fn()
             n = 0
             for label, nets in groups.items():
-                for ip in sample(nets, per):
+                hot = any(k in label.lower() for k in ("ap-", "asia", "jp", "sg", "hk", "tw", "kr", "us-", "us_", "eu-", "europe", "tokyo", "singapore", "hong", "taiwan", "korea", "osaka", "seoul"))
+                for ip in sample(nets, per * 2 if hot else per):
                     candidates.append((ip, label))
                     n += 1
             print(f"{name}: {n} candidates, {len(groups)} regions")
         except Exception as e:
             print(f"{name}: FAILED {e}")
+    try:
+        with open("result.json") as f:
+            for r in json.load(f):
+                candidates.append((r["ip"], r["region"]))
+        print("previous results rechecked")
+    except Exception:
+        pass
+    seen = set()
+    candidates = [(ip, lb) for ip, lb in candidates if not (ip in seen or seen.add(ip))]
     random.shuffle(candidates)
     print(f"total candidates: {len(candidates)}")
     sem = asyncio.Semaphore(CONCURRENCY)
