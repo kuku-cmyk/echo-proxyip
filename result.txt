@@ -1,0 +1,12 @@
+51.170.178.234:443#eu-amsterdam-1-AMS
+92.5.225.96:443#eu-amsterdam-1-AMS
+84.235.174.156:443#eu-amsterdam-1-AMS
+161.33.15.101:443#ap-osaka-1-KIX
+161.33.31.228:443#ap-osaka-1-KIX
+152.67.97.203:443#ap-sydney-1-SYD
+146.56.104.105:443#ap-chuncheon-1-ICN
+152.69.224.195:443#ap-chuncheon-1-ICN
+168.110.206.209:443#ap-batam-1-SIN
+169.224.226.220:443#ap-melbourne-1-MEL
+141.147.171.19:443#ap-tokyo-1-NRT
+140.245.59.219:443#ap-singapore-2-SIN

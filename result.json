@@ -1,0 +1,74 @@
+[
+  {
+    "ip": "51.170.178.234",
+    "colo": "AMS",
+    "loc": "NL",
+    "region": "eu-amsterdam-1"
+  },
+  {
+    "ip": "92.5.225.96",
+    "colo": "AMS",
+    "loc": "NL",
+    "region": "eu-amsterdam-1"
+  },
+  {
+    "ip": "84.235.174.156",
+    "colo": "AMS",
+    "loc": "NL",
+    "region": "eu-amsterdam-1"
+  },
+  {
+    "ip": "161.33.15.101",
+    "colo": "KIX",
+    "loc": "JP",
+    "region": "ap-osaka-1"
+  },
+  {
+    "ip": "161.33.31.228",
+    "colo": "KIX",
+    "loc": "JP",
+    "region": "ap-osaka-1"
+  },
+  {
+    "ip": "152.67.97.203",
+    "colo": "SYD",
+    "loc": "AU",
+    "region": "ap-sydney-1"
+  },
+  {
+    "ip": "146.56.104.105",
+    "colo": "ICN",
+    "loc": "KR",
+    "region": "ap-chuncheon-1"
+  },
+  {
+    "ip": "152.69.224.195",
+    "colo": "ICN",
+    "loc": "KR",
+    "region": "ap-chuncheon-1"
+  },
+  {
+    "ip": "168.110.206.209",
+    "colo": "SIN",
+    "loc": "ID",
+    "region": "ap-batam-1"
+  },
+  {
+    "ip": "169.224.226.220",
+    "colo": "MEL",
+    "loc": "AU",
+    "region": "ap-melbourne-1"
+  },
+  {
+    "ip": "141.147.171.19",
+    "colo": "NRT",
+    "loc": "JP",
+    "region": "ap-tokyo-1"
+  },
+  {
+    "ip": "140.245.59.219",
+    "colo": "SIN",
+    "loc": "SG",
+    "region": "ap-singapore-2"
+  }
+]
