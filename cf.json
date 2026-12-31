@@ -1,9 +1,1 @@
-[
-  {
-    "ip": "172.69.21.100",
-    "colo": "SJC",
-    "loc": "US",
-    "egress": "20.221.76.32",
-    "region": "cloudflare-San Jose"
-  }
-]
+[]
