@@ -20,3 +20,4 @@ jobs:
           git add result.json result.txt
           git commit -m "update proxyip" || exit 0
           git push
+      - run: curl -s https://purge.jsdelivr.net/gh/kuku-cmyk/echo-proxyip@main/result.txt
