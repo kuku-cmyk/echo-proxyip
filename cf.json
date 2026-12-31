@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "ip": "172.68.83.38",
+    "colo": "SJC",
+    "loc": "US",
+    "egress": "52.154.133.0",
+    "region": "cloudflare-San Jose"
+  },
+  {
+    "ip": "172.69.61.73",
+    "colo": "AUS-VET",
+    "loc": "US",
+    "egress": "52.154.133.0",
+    "region": "cloudflare-Austin"
+  },
+  {
+    "ip": "172.69.21.100",
+    "colo": "SJC",
+    "loc": "US",
+    "egress": "52.154.133.0",
+    "region": "cloudflare-San Jose"
+  },
+  {
+    "ip": "172.71.173.69",
+    "colo": "DFW",
+    "loc": "US",
+    "egress": "52.154.133.0",
+    "region": "cloudflare-Dallas"
+  }
+]

@@ -1,0 +1,4 @@
+172.68.83.38:443#cloudflare-San Jose-SJC-warp
+172.69.61.73:443#cloudflare-Austin-AUS-VET-warp
+172.69.21.100:443#cloudflare-San Jose-SJC-warp
+172.71.173.69:443#cloudflare-Dallas-DFW-warp
