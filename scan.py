@@ -171,5 +171,34 @@ async def main():
             kind = "v6" if ":" in r["egress"] else "v4"
             f.write(f"{r['ip']}:443#{r['region']}-{r['colo']}-{kind}\n")
     print(f"qualified: {len(good)}")
+    # Cloudflare internal ranges (AS13335): usable as ProxyIP with WARP egress.
+    try:
+        data = json.loads(fetch("https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS13335"))
+        nets = [ipaddress.ip_network(p["prefix"]) for p in data["data"]["prefixes"] if ":" not in p["prefix"]]
+        cf_candidates = sample(nets, 20000)
+        try:
+            with open("cf.json") as f:
+                cf_candidates += [r["ip"] for r in json.load(f)]
+        except Exception:
+            pass
+        cf_candidates = list(dict.fromkeys(cf_candidates))
+        random.shuffle(cf_candidates)
+        print(f"cloudflare candidates: {len(cf_candidates)}")
+        cf_results = await asyncio.gather(*[check(ip, sem) for ip in cf_candidates])
+        per_colo = collections.Counter()
+        cf_good = []
+        for r in cf_results:
+            if r and r["colo"] and per_colo[r["colo"]] < 20:
+                per_colo[r["colo"]] += 1
+                r["region"] = "cloudflare"
+                cf_good.append(r)
+        with open("cf.json", "w") as f:
+            json.dump(cf_good, f, indent=2, ensure_ascii=False)
+        with open("cf.txt", "w") as f:
+            for r in cf_good:
+                f.write(f"{r['ip']}:443#cloudflare-{r['colo']}-warp\n")
+        print(f"cloudflare qualified: {len(cf_good)}, colos: {len(per_colo)}")
+    except Exception as e:
+        print(f"cloudflare: FAILED {e}")
 
 asyncio.run(main())
