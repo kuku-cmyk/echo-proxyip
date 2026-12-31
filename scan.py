@@ -188,11 +188,16 @@ async def main():
             for net in nets:
                 cf_candidates += [(str(net.network_address + i), city) for i in range(1, net.num_addresses - 1)]
         print(f"cloudflare cities: {len(groups)}")
+        try:
+            with open("cf.json") as f:
+                cf_candidates += [(r["ip"], r["region"].removeprefix("cloudflare-")) for r in json.load(f)]
+        except Exception:
+            pass
         seen = set()
         cf_candidates = [(ip, c) for ip, c in cf_candidates if not (ip in seen or seen.add(ip))]
         random.shuffle(cf_candidates)
         print(f"cloudflare candidates: {len(cf_candidates)}")
-        cf_sem = asyncio.Semaphore(1000)
+        cf_sem = asyncio.Semaphore(300)
         cf_results = await asyncio.gather(*[check(ip, cf_sem) for ip, _ in cf_candidates])
         city_of = dict(cf_candidates)
         per_city = collections.Counter()
