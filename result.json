@@ -1,74 +1,450 @@
 [
   {
-    "ip": "51.170.178.234",
-    "colo": "AMS",
-    "loc": "NL",
-    "region": "eu-amsterdam-1"
+    "ip": "65.20.87.254",
+    "colo": "BOM",
+    "loc": "IN",
+    "egress": "2401:c080:2400:2b71:5400:5ff:fea5:4b4a",
+    "region": "vultr-IN-MH"
   },
   {
-    "ip": "92.5.225.96",
-    "colo": "AMS",
-    "loc": "NL",
-    "region": "eu-amsterdam-1"
+    "ip": "43.204.69.208",
+    "colo": "BOM",
+    "loc": "IN",
+    "egress": "2406:da1a:b83:5300:77ec:bfae:8645:4397",
+    "region": "aws-ap-south-1"
   },
   {
-    "ip": "84.235.174.156",
-    "colo": "AMS",
-    "loc": "NL",
-    "region": "eu-amsterdam-1"
+    "ip": "65.20.95.42",
+    "colo": "BOM",
+    "loc": "IN",
+    "egress": "65.20.95.42",
+    "region": "vultr-IN-MH"
   },
   {
-    "ip": "161.33.15.101",
+    "ip": "64.176.61.47",
     "colo": "KIX",
     "loc": "JP",
-    "region": "ap-osaka-1"
+    "egress": "64.176.61.47",
+    "region": "vultr-JP-27"
   },
   {
-    "ip": "161.33.31.228",
+    "ip": "172.235.164.17",
+    "colo": "AMS",
+    "loc": "NL",
+    "egress": "2600:3c0e::2000:20ff:fee9:8cc3",
+    "region": "linode-NL-NH"
+  },
+  {
+    "ip": "64.176.34.130",
     "colo": "KIX",
     "loc": "JP",
-    "region": "ap-osaka-1"
+    "egress": "2401:c080:3800:350d:5400:6ff:fe72:3a6a",
+    "region": "vultr-JP-27"
   },
   {
-    "ip": "152.67.97.203",
-    "colo": "SYD",
-    "loc": "AU",
-    "region": "ap-sydney-1"
-  },
-  {
-    "ip": "146.56.104.105",
-    "colo": "ICN",
-    "loc": "KR",
-    "region": "ap-chuncheon-1"
-  },
-  {
-    "ip": "152.69.224.195",
-    "colo": "ICN",
-    "loc": "KR",
-    "region": "ap-chuncheon-1"
-  },
-  {
-    "ip": "168.110.206.209",
-    "colo": "SIN",
-    "loc": "ID",
-    "region": "ap-batam-1"
-  },
-  {
-    "ip": "169.224.226.220",
-    "colo": "MEL",
-    "loc": "AU",
-    "region": "ap-melbourne-1"
-  },
-  {
-    "ip": "141.147.171.19",
-    "colo": "NRT",
-    "loc": "JP",
-    "region": "ap-tokyo-1"
-  },
-  {
-    "ip": "140.245.59.219",
+    "ip": "45.77.172.135",
     "colo": "SIN",
     "loc": "SG",
-    "region": "ap-singapore-2"
+    "egress": "45.77.172.135",
+    "region": "vultr-SG-05"
+  },
+  {
+    "ip": "149.118.140.159",
+    "colo": "SIN",
+    "loc": "MY",
+    "egress": "149.118.140.159",
+    "region": "oracle-ap-kulai-2"
+  },
+  {
+    "ip": "149.118.145.15",
+    "colo": "SIN",
+    "loc": "MY",
+    "egress": "149.118.145.15",
+    "region": "oracle-ap-kulai-2"
+  },
+  {
+    "ip": "139.84.245.120",
+    "colo": "JNB",
+    "loc": "ZA",
+    "egress": "139.84.245.120",
+    "region": "vultr-ZA-GP"
+  },
+  {
+    "ip": "139.180.136.169",
+    "colo": "SIN",
+    "loc": "SG",
+    "egress": "139.180.136.169",
+    "region": "vultr-SG-05"
+  },
+  {
+    "ip": "64.176.204.207",
+    "colo": "EWR",
+    "loc": "US",
+    "egress": "2001:19f0:0:8245:5400:6ff:fefb:6f59",
+    "region": "vultr-US-NJ"
+  },
+  {
+    "ip": "78.14.82.245",
+    "colo": "ORD",
+    "loc": "US",
+    "egress": "78.14.82.245",
+    "region": "aws-mx-central-1"
+  },
+  {
+    "ip": "84.8.158.123",
+    "colo": "LHR",
+    "loc": "GB",
+    "egress": "84.8.158.123",
+    "region": "oracle-uk-london-1"
+  },
+  {
+    "ip": "34.35.171.236",
+    "colo": "JNB",
+    "loc": "ZA",
+    "egress": "34.35.171.236",
+    "region": "gcp-africa-south1"
+  },
+  {
+    "ip": "136.244.100.137",
+    "colo": "AMS",
+    "loc": "NL",
+    "egress": "136.244.100.137",
+    "region": "vultr-NL-NH"
+  },
+  {
+    "ip": "64.176.182.53",
+    "colo": "MAN",
+    "loc": "GB",
+    "egress": "64.176.182.53",
+    "region": "vultr-GB-MAN"
+  },
+  {
+    "ip": "216.128.158.222",
+    "colo": "ORD",
+    "loc": "US",
+    "egress": "2001:19f0:5c00:4244:5400:6ff:fe2e:6f1d",
+    "region": "vultr-US-IL"
+  },
+  {
+    "ip": "64.176.60.226",
+    "colo": "KIX",
+    "loc": "JP",
+    "egress": "2401:c080:3800:3aba:5400:6ff:fe9a:2d3f",
+    "region": "vultr-JP-27"
+  },
+  {
+    "ip": "128.199.27.120",
+    "colo": "BLR",
+    "loc": "IN",
+    "egress": "2400:6180:100:d0::9fc:f001",
+    "region": "digitalocean-IN-KA"
+  },
+  {
+    "ip": "64.176.73.89",
+    "colo": "WAW",
+    "loc": "PL",
+    "egress": "64.176.73.89",
+    "region": "vultr-PL-14"
+  },
+  {
+    "ip": "168.110.2.12",
+    "colo": "NRT",
+    "loc": "JP",
+    "egress": "2603:c021:8029:4100:0:8fa9:b782:68d6",
+    "region": "oracle-ap-tokyo-1"
+  },
+  {
+    "ip": "172.235.51.72",
+    "colo": "LAX",
+    "loc": "US",
+    "egress": "2a01:7e03::2000:5fff:fe55:34bf",
+    "region": "linode-US-CA"
+  },
+  {
+    "ip": "192.248.163.29",
+    "colo": "LHR",
+    "loc": "GB",
+    "egress": "2001:19f0:7400:1f6b:5400:7ff:fe19:9c0c",
+    "region": "vultr-GB-LND"
+  },
+  {
+    "ip": "64.176.79.86",
+    "colo": "WAW",
+    "loc": "PL",
+    "egress": "64.176.79.86",
+    "region": "vultr-PL-14"
+  },
+  {
+    "ip": "172.233.114.176",
+    "colo": "MAD",
+    "loc": "ES",
+    "egress": "2a01:7e02::2000:5dff:fe97:c578",
+    "region": "linode-ES-MD"
+  },
+  {
+    "ip": "208.83.232.187",
+    "colo": "HNL",
+    "loc": "US",
+    "egress": "208.83.232.187",
+    "region": "vultr-US-HI"
+  },
+  {
+    "ip": "34.81.187.11",
+    "colo": "TPE",
+    "loc": "TW",
+    "egress": "34.81.187.11",
+    "region": "gcp-asia-east1"
+  },
+  {
+    "ip": "64.176.62.56",
+    "colo": "KIX",
+    "loc": "JP",
+    "egress": "2401:c080:3800:2c74:5400:7ff:fe10:e601",
+    "region": "vultr-JP-27"
+  },
+  {
+    "ip": "139.84.169.110",
+    "colo": "DEL",
+    "loc": "IN",
+    "egress": "2401:c080:3400:2280:5400:7ff:fe2a:5c46",
+    "region": "vultr-IN-DL"
+  },
+  {
+    "ip": "157.151.167.110",
+    "colo": "IAD",
+    "loc": "US",
+    "egress": "157.151.167.110",
+    "region": "oracle-us-ashburn-1"
+  },
+  {
+    "ip": "139.180.167.254",
+    "colo": "SYD",
+    "loc": "AU",
+    "egress": "2001:19f0:5801:84:5400:7ff:fe13:b417",
+    "region": "vultr-AU-NSW"
+  },
+  {
+    "ip": "208.85.16.70",
+    "colo": "MAD",
+    "loc": "ES",
+    "egress": "208.85.16.70",
+    "region": "vultr-ES-M"
+  },
+  {
+    "ip": "139.84.231.142",
+    "colo": "JNB",
+    "loc": "ZA",
+    "egress": "139.84.231.142",
+    "region": "vultr-ZA-GP"
+  },
+  {
+    "ip": "149.248.4.98",
+    "colo": "LAX",
+    "loc": "US",
+    "egress": "2001:19f0:6000:31d0:5400:7ff:fe0f:d9df",
+    "region": "vultr-US-CA"
+  },
+  {
+    "ip": "149.118.48.187",
+    "colo": "SIN",
+    "loc": "SG",
+    "egress": "2603:c02b:303:6d88:0:ccb4:b98b:fc70",
+    "region": "oracle-ap-singapore-2"
+  },
+  {
+    "ip": "64.176.37.207",
+    "colo": "KIX",
+    "loc": "JP",
+    "egress": "64.176.37.207",
+    "region": "vultr-JP-27"
+  },
+  {
+    "ip": "144.202.82.49",
+    "colo": "SEA",
+    "loc": "US",
+    "egress": "2001:19f0:8000:41ae:5400:7ff:fe13:e93c",
+    "region": "vultr-US-WA"
+  },
+  {
+    "ip": "35.212.196.130",
+    "colo": "SEA",
+    "loc": "US",
+    "egress": "35.212.196.130",
+    "region": "gcp-us-west1"
+  },
+  {
+    "ip": "141.164.43.201",
+    "colo": "ICN",
+    "loc": "KR",
+    "egress": "2401:c080:1c00:249a:5400:7ff:fe31:6de7",
+    "region": "vultr-KR-11"
+  },
+  {
+    "ip": "137.23.8.175",
+    "colo": "SYD",
+    "loc": "AU",
+    "egress": "137.23.8.175",
+    "region": "oracle-ap-sydney-1"
+  },
+  {
+    "ip": "95.179.191.26",
+    "colo": "AMS",
+    "loc": "NL",
+    "egress": "2001:19f0:5001:ca1:5400:4ff:fe06:22f9",
+    "region": "vultr-NL-NH"
+  },
+  {
+    "ip": "172.237.90.144",
+    "colo": "SIN",
+    "loc": "SG",
+    "egress": "2600:3c15::2000:31ff:fec2:bf27",
+    "region": "linode-SG-SIN"
+  },
+  {
+    "ip": "104.156.229.57",
+    "colo": "SJC",
+    "loc": "US",
+    "egress": "104.156.229.57",
+    "region": "vultr-US-CA"
+  },
+  {
+    "ip": "45.76.94.43",
+    "colo": "FRA",
+    "loc": "DE",
+    "egress": "2a05:f480:1800:2444:5400:6ff:fe3d:a7f3",
+    "region": "vultr-DE-HE"
+  },
+  {
+    "ip": "172.235.183.249",
+    "colo": "AMS",
+    "loc": "NL",
+    "egress": "2600:3c0e::2000:4cff:fee1:4c34",
+    "region": "linode-NL-NH"
+  },
+  {
+    "ip": "172.105.26.26",
+    "colo": "YYZ",
+    "loc": "CA",
+    "egress": "2600:3c04::2000:adff:fec0:e62e",
+    "region": "linode-CA-ON"
+  },
+  {
+    "ip": "178.128.229.17",
+    "colo": "YYZ",
+    "loc": "CA",
+    "egress": "178.128.229.17",
+    "region": "digitalocean-CA-ON"
+  },
+  {
+    "ip": "172.233.96.46",
+    "colo": "MAD",
+    "loc": "ES",
+    "egress": "172.233.108.157",
+    "region": "linode-ES-MD"
+  },
+  {
+    "ip": "155.138.227.63",
+    "colo": "ATL",
+    "loc": "US",
+    "egress": "155.138.227.63",
+    "region": "vultr-US-GA"
+  },
+  {
+    "ip": "207.148.127.70",
+    "colo": "SIN",
+    "loc": "SG",
+    "egress": "2401:c080:1400:7f80:5400:7ff:fe09:9029",
+    "region": "vultr-SG-05"
+  },
+  {
+    "ip": "157.137.229.226",
+    "colo": "MIA",
+    "loc": "CO",
+    "egress": "104.28.208.175",
+    "region": "oracle-sa-bogota-1"
+  },
+  {
+    "ip": "64.176.164.55",
+    "colo": "TLV",
+    "loc": "IL",
+    "egress": "64.176.164.55",
+    "region": "vultr-IL-TA"
+  },
+  {
+    "ip": "148.116.81.218",
+    "colo": "EWR",
+    "loc": "CA",
+    "egress": "148.116.81.218",
+    "region": "oracle-ca-montreal-1"
+  },
+  {
+    "ip": "70.34.209.155",
+    "colo": "ARN",
+    "loc": "SE",
+    "egress": "70.34.209.155",
+    "region": "vultr-SE-AB"
+  },
+  {
+    "ip": "35.200.202.239",
+    "colo": "BOM",
+    "loc": "IN",
+    "egress": "35.200.202.239",
+    "region": "gcp-asia-south1"
+  },
+  {
+    "ip": "140.83.58.91",
+    "colo": "NRT",
+    "loc": "JP",
+    "egress": "140.83.58.91",
+    "region": "oracle-ap-osaka-1"
+  },
+  {
+    "ip": "65.20.87.185",
+    "colo": "BOM",
+    "loc": "IN",
+    "egress": "65.20.87.185",
+    "region": "vultr-IN-MH"
+  },
+  {
+    "ip": "64.177.71.191",
+    "colo": "TLV",
+    "loc": "IL",
+    "egress": "64.177.71.191",
+    "region": "vultr-IL-TA"
+  },
+  {
+    "ip": "207.148.120.242",
+    "colo": "SIN",
+    "loc": "SG",
+    "egress": "207.148.120.242",
+    "region": "vultr-SG-05"
+  },
+  {
+    "ip": "168.107.57.160",
+    "colo": "NRT",
+    "loc": "JP",
+    "egress": "168.110.58.46",
+    "region": "oracle-ap-chuncheon-1"
+  },
+  {
+    "ip": "64.176.50.79",
+    "colo": "KIX",
+    "loc": "JP",
+    "egress": "2401:c080:3800:31f4:5400:5ff:fe64:8b6a",
+    "region": "vultr-JP-27"
+  },
+  {
+    "ip": "172.233.16.23",
+    "colo": "GRU",
+    "loc": "BR",
+    "egress": "2600:3c0d::2000:21ff:fe52:7bfa",
+    "region": "linode-BR-SP"
+  },
+  {
+    "ip": "66.245.223.95",
+    "colo": "KIX",
+    "loc": "JP",
+    "egress": "66.245.223.95",
+    "region": "vultr-JP-27"
   }
 ]
