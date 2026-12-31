@@ -173,9 +173,19 @@ async def main():
     print(f"qualified: {len(good)}")
     # Cloudflare internal ranges (AS13335): usable as ProxyIP with WARP egress.
     try:
-        data = json.loads(fetch("https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS13335"))
-        nets = [ipaddress.ip_network(p["prefix"]) for p in data["data"]["prefixes"] if ":" not in p["prefix"]]
-        cf_candidates = sample(nets, 20000)
+        groups = collections.defaultdict(list)
+        for row in csv.reader(io.StringIO(fetch("https://api.cloudflare.com/local-ip-ranges.csv"))):
+            if len(row) < 4 or ":" in row[0] or "/" not in row[0]:
+                continue
+            try:
+                groups[row[3].strip() or row[1].strip()].append(ipaddress.ip_network(row[0].strip()))
+            except ValueError:
+                continue
+        cf_candidates = []
+        for city, nets in groups.items():
+            hot = city in ("Tokyo", "Osaka", "Singapore", "Hong Kong", "Taipei", "Seoul", "Jakarta")
+            cf_candidates += sample(nets, 600 if hot else 200)
+        print(f"cloudflare cities: {len(groups)}")
         try:
             with open("cf.json") as f:
                 cf_candidates += [r["ip"] for r in json.load(f)]
