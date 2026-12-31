@@ -79,6 +79,27 @@ def geofeed(name, url):
         groups[f"{name}-{region}"].append(net)
     return groups, 800
 
+
+ASN_PROVIDERS = {
+    "hetzner": [24940], "ovh": [16276], "scaleway": [12876],
+    "upcloud": [202053, 25697], "alibaba": [45102, 134963],
+    "tencent": [132203, 45090], "ibm": [36351],
+    "leaseweb": [60781, 16265], "contabo": [51167, 141995],
+    "buyvm": [40633], "kamatera": [396362], "gcore": [199524],
+    "equinix": [14509], "rackspace": [33070], "huawei": [55990],
+}
+
+def asn_provider(name, asns):
+    def fn():
+        nets = []
+        for asn in asns:
+            data = json.loads(fetch(f"https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS{asn}"))
+            for p in data["data"]["prefixes"]:
+                if ":" not in p["prefix"]:
+                    nets.append(ipaddress.ip_network(p["prefix"]))
+        return {f"{name}-global": nets}, 6000
+    return fn
+
 PROVIDERS = [
     ("oracle", oracle),
     ("aws", aws),
@@ -87,7 +108,7 @@ PROVIDERS = [
     ("digitalocean", lambda: geofeed("digitalocean", "https://www.digitalocean.com/geo/google.csv")),
     ("vultr", lambda: geofeed("vultr", "https://geofeed.constant.com/")),
     ("linode", lambda: geofeed("linode", "https://geoip.linode.com/")),
-]
+] + [(name, asn_provider(name, asns)) for name, asns in ASN_PROVIDERS.items()]
 
 async def check(ip, sem):
     async with sem:
