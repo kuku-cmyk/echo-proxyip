@@ -1,9 +1,87 @@
-import asyncio, ssl, ipaddress, json, random, urllib.request, collections
+import asyncio, ssl, ipaddress, json, random, urllib.request, collections, re, csv, io
 
-ORACLE_URL = "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json"
-SAMPLE_PER_REGION = 1000
 CONCURRENCY = 500
 TIMEOUT = 2.5
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "echo-proxyip"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode(errors="ignore")
+
+def sample(nets, count):
+    nets = [n for n in nets if n.version == 4 and n.num_addresses > 2]
+    if not nets:
+        return []
+    weights = [n.num_addresses for n in nets]
+    out = set()
+    tries = 0
+    while len(out) < count and tries < count * 20:
+        tries += 1
+        net = random.choices(nets, weights=weights)[0]
+        ip = net.network_address + random.randint(1, net.num_addresses - 2)
+        out.add(str(ip))
+    return list(out)
+
+def oracle():
+    data = json.loads(fetch("https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json"))
+    groups = collections.defaultdict(list)
+    for region in data["regions"]:
+        for cidr in region["cidrs"]:
+            groups[f"oracle-{region['region']}"].append(ipaddress.ip_network(cidr["cidr"]))
+    return groups, 1000
+
+def aws():
+    data = json.loads(fetch("https://ip-ranges.amazonaws.com/ip-ranges.json"))
+    groups = collections.defaultdict(list)
+    for p in data["prefixes"]:
+        if p["service"] == "EC2":
+            groups[f"aws-{p['region']}"].append(ipaddress.ip_network(p["ip_prefix"]))
+    return groups, 800
+
+def gcp():
+    data = json.loads(fetch("https://www.gstatic.com/ipranges/cloud.json"))
+    groups = collections.defaultdict(list)
+    for p in data["prefixes"]:
+        if "ipv4Prefix" in p:
+            groups[f"gcp-{p['scope']}"].append(ipaddress.ip_network(p["ipv4Prefix"]))
+    return groups, 800
+
+def azure():
+    page = fetch("https://www.microsoft.com/en-us/download/details.aspx?id=56519")
+    m = re.search(r"https://download\.microsoft\.com/download/[^\"']*ServiceTags_Public_[^\"']*\.json", page)
+    if not m:
+        raise RuntimeError("azure link not found")
+    data = json.loads(fetch(m.group(0)))
+    groups = collections.defaultdict(list)
+    for v in data["values"]:
+        region = v["properties"].get("region") or "global"
+        for prefix in v["properties"]["addressPrefixes"]:
+            if ":" not in prefix:
+                groups[f"azure-{region}"].append(ipaddress.ip_network(prefix))
+    return groups, 400
+
+def geofeed(name, url):
+    groups = collections.defaultdict(list)
+    for row in csv.reader(io.StringIO(fetch(url))):
+        if not row or ":" in row[0] or "/" not in row[0]:
+            continue
+        try:
+            net = ipaddress.ip_network(row[0].strip())
+        except ValueError:
+            continue
+        region = row[2].strip() if len(row) > 2 and row[2].strip() else "global"
+        groups[f"{name}-{region}"].append(net)
+    return groups, 800
+
+PROVIDERS = [
+    ("oracle", oracle),
+    ("aws", aws),
+    ("gcp", gcp),
+    ("azure", azure),
+    ("digitalocean", lambda: geofeed("digitalocean", "https://www.digitalocean.com/geo/google.csv")),
+    ("vultr", lambda: geofeed("vultr", "https://geofeed.constant.com/")),
+    ("linode", lambda: geofeed("linode", "https://geoip.linode.com/")),
+]
 
 async def check(ip, sem):
     async with sem:
@@ -19,42 +97,42 @@ async def check(ip, sem):
             writer.close()
             text = data.decode(errors="ignore")
             if "fl=" in text and "ip=" in text:
-                fields = dict(l.split("=",1) for l in text.splitlines() if "=" in l)
-                return {"ip": ip, "colo": fields.get("colo",""), "loc": fields.get("loc","")}
+                fields = dict(l.split("=", 1) for l in text.splitlines() if "=" in l)
+                egress = fields.get("ip", "")
+                return {"ip": ip, "colo": fields.get("colo", ""), "loc": fields.get("loc", ""), "egress": egress}
         except Exception:
             pass
     return None
 
 async def main():
-    with urllib.request.urlopen(ORACLE_URL, timeout=30) as r:
-        data = json.load(r)
-    by_region = collections.defaultdict(list)
-    for region in data["regions"]:
-        for cidr in region["cidrs"]:
-            net = ipaddress.ip_network(cidr["cidr"])
-            if net.version == 4:
-                by_region[region["region"]].append(net)
     candidates = []
-    for region, nets in by_region.items():
-        pool = []
-        for net in nets:
-            pool.extend(str(ip) for ip in net.hosts())
-        random.shuffle(pool)
-        candidates += [(ip, region) for ip in pool[:SAMPLE_PER_REGION]]
-    print(f"candidates: {len(candidates)}")
+    for name, fn in PROVIDERS:
+        try:
+            groups, per = fn()
+            n = 0
+            for label, nets in groups.items():
+                for ip in sample(nets, per):
+                    candidates.append((ip, label))
+                    n += 1
+            print(f"{name}: {n} candidates, {len(groups)} regions")
+        except Exception as e:
+            print(f"{name}: FAILED {e}")
+    random.shuffle(candidates)
+    print(f"total candidates: {len(candidates)}")
     sem = asyncio.Semaphore(CONCURRENCY)
     results = await asyncio.gather(*[check(ip, sem) for ip, _ in candidates])
-    region_of = dict(candidates)
+    label_of = dict(candidates)
     good = []
     for r in results:
         if r:
-            r["region"] = region_of[r["ip"]]
+            r["region"] = label_of[r["ip"]]
             good.append(r)
     with open("result.json", "w") as f:
         json.dump(good, f, indent=2, ensure_ascii=False)
     with open("result.txt", "w") as f:
         for r in good:
-            f.write(f"{r['ip']}:443#{r['region']}-{r['colo']}\n")
+            kind = "v6" if ":" in r["egress"] else "v4"
+            f.write(f"{r['ip']}:443#{r['region']}-{r['colo']}-{kind}\n")
     print(f"qualified: {len(good)}")
 
 asyncio.run(main())
