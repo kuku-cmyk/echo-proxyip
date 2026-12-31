@@ -1,9 +1,9 @@
 import asyncio, ssl, ipaddress, json, random, urllib.request, collections
 
 ORACLE_URL = "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json"
-SAMPLE_PER_REGION = 3000
-CONCURRENCY = 200
-TIMEOUT = 4
+SAMPLE_PER_REGION = 1000
+CONCURRENCY = 500
+TIMEOUT = 2.5
 
 async def check(ip, sem):
     async with sem:
