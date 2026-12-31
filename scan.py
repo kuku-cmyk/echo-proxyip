@@ -47,11 +47,17 @@ def gcp():
     return groups, 800
 
 def azure():
-    page = fetch("https://www.microsoft.com/en-us/download/details.aspx?id=56519")
-    m = re.search(r"https://download\.microsoft\.com/download/[^\"']*ServiceTags_Public_[^\"']*\.json", page)
-    if not m:
-        raise RuntimeError("azure link not found")
-    data = json.loads(fetch(m.group(0)))
+    import datetime
+    data = None
+    for back in range(14):
+        day = (datetime.date.today() - datetime.timedelta(days=back)).strftime("%Y%m%d")
+        try:
+            data = json.loads(fetch(f"https://download.microsoft.com/download/7/1/D/71D86715-5596-4529-9B13-DA13A5DE5B63/ServiceTags_Public_{day}.json"))
+            break
+        except Exception:
+            continue
+    if data is None:
+        raise RuntimeError("azure file not found")
     groups = collections.defaultdict(list)
     for v in data["values"]:
         region = v["properties"].get("region") or "global"
