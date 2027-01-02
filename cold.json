@@ -1,5 +1,152 @@
 [
   {
+    "ip": "149.245.214.125",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.134",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.155",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.157",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.159",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.164",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.165",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.166",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.188",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.19",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.194",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.219",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.22",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.227",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.232",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.233",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.254",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.27",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.89",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "149.245.214.95",
+    "colo": "TIA",
+    "loc": "AL",
+    "egress": "199.244.180.210",
+    "region": "cold-AL"
+  },
+  {
+    "ip": "185.247.224.203",
+    "colo": "SOF",
+    "loc": "RO",
+    "egress": "2a06:1700:0:8e8::2830:6592",
+    "region": "cold-IS"
+  },
+  {
     "ip": "213.218.160.131",
     "colo": "SOF",
     "loc": "RO",
@@ -12,5 +159,19 @@
     "loc": "IS",
     "egress": "89.126.253.218",
     "region": "cold-IS"
+  },
+  {
+    "ip": "93.95.229.170",
+    "colo": "KEF",
+    "loc": "IS",
+    "egress": "93.95.229.170",
+    "region": "cold-IS"
+  },
+  {
+    "ip": "185.226.124.166",
+    "colo": "MCT",
+    "loc": "OM",
+    "egress": "185.226.124.166",
+    "region": "cold-OM"
   }
 ]
