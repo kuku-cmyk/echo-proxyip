@@ -1,0 +1,27 @@
+name: cold
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * *"
+permissions:
+  contents: write
+jobs:
+  cold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scan.py
+        env:
+          ONLY_COLD: "1"
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add cold.json cold.txt
+          git commit -m "update cold proxyip" || exit 0
+          git pull --rebase
+          git push
+      - run: curl -s https://purge.jsdelivr.net/gh/kuku-cmyk/echo-proxyip@main/cold.txt
