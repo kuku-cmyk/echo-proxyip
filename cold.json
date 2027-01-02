@@ -1,0 +1,16 @@
+[
+  {
+    "ip": "213.218.160.131",
+    "colo": "SOF",
+    "loc": "RO",
+    "egress": "2a06:1700:0:7db::9ec2:e63f",
+    "region": "cold-IS"
+  },
+  {
+    "ip": "89.126.253.218",
+    "colo": "KEF",
+    "loc": "IS",
+    "egress": "89.126.253.218",
+    "region": "cold-IS"
+  }
+]
