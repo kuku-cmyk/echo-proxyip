@@ -193,6 +193,72 @@ COLD_ASNS = {
     "MP": [7131], "BL": [399642], "GS": [207270], "IO": [17458],
 }
 
+# Expanded 2027-01-03 (+437 ASNs, 301 -> 738): yield was 25 entries /
+# 3 countries. Additions verified three ways: ASN registered in the
+# country (RIPEstat country-resource-list), hosting/ISP type
+# (PeeringDB info_type NSP / Cable/DSL/ISP / Network Services /
+# Content), and announced IPv4 prefixes > 0 (RIPEstat). Small
+# territories PeeringDB does not cover got a RIPEstat holder-name
+# pass instead. 154/194 countries now have >=3 ASNs, 98 have 5;
+# the rest genuinely have no more verified hosting/ISP ASNs.
+COLD_ASNS_EXTRA = {
+    "AD": [216096], "AF": [138322, 136454, 137975], "AG": [42065, 396304, 31500],
+    "AI": [50118], "AL": [205110, 205244, 205140], "AM": [209262, 215501, 44395, 43733],
+    "AO": [329686, 327932, 37119], "AZ": [209360, 196925, 207619, 29049], "BA": [9146, 48708, 201719, 16178],
+    "BB": [10278], "BD": [139326, 137967, 142428, 149433], "BF": [328316, 37163, 37577],
+    "BG": [42459, 198771, 16154, 200533], "BH": [35313, 39273, 35457, 35568], "BI": [37545, 327799],
+    "BJ": [28683, 328098, 37090], "BM": [11269, 32020], "BN": [131467],
+    "BO": [265880, 267685, 270045, 22541], "BQ": [52389, 27694], "BS": [15146],
+    "BT": [137412, 132894, 138558, 138529], "BW": [37678, 327716, 328757], "BY": [56740, 50685, 50438, 60280],
+    "BZ": [263824, 265727, 64160], "CD": [329500, 327875, 328452], "CG": [328329, 37463, 37550],
+    "CI": [329666, 36924, 37190, 327746], "CM": [328840, 36955, 328913, 328866], "CR": [262202, 52392, 61462, 264654],
+    "CV": [37517], "CW": [26505, 272996, 52233], "CY": [8544, 200477, 35432, 56418],
+    "DM": [40945, 399915], "DO": [272027, 27887, 269908, 64126], "DZ": [36891, 36947],
+    "EC": [267699, 269799, 271785, 266672], "EE": [63286, 44794, 62406, 3920], "EG": [20928, 329325, 24835, 36992],
+    "ET": [329227, 328988, 329625], "FJ": [4638, 38442, 45355], "FM": [142139, 58524, 139759],
+    "GA": [37582], "GD": [401400, 393682, 393629], "GE": [57814, 211322, 49628, 210808],
+    "GG": [197182], "GH": [37613, 328769, 328797, 37727], "GI": [202087, 198849],
+    "GM": [328140, 37323], "GN": [37665, 328923, 328965], "GP": [21351],
+    "GT": [263218, 264764, 52286, 52276], "GU": [17456], "GY": [19863],
+    "HN": [264719, 263170, 64150], "HR": [62294, 206575, 13046, 1886], "HT": [52260],
+    "IM": [13122, 24851, 57198], "IQ": [211181, 212692, 44217], "IR": [213953, 44375, 6736],
+    "IS": [12969, 30818, 6677], "JE": [8681], "JM": [33576, 11580, 30689, 40786],
+    "JO": [39526, 50670, 47887, 9038], "KE": [207113, 329379, 328734, 329630], "KG": [207192, 29061, 50223, 12997],
+    "KH": [17726, 9902, 59318, 24441], "KI": [134783], "KN": [402253, 396416],
+    "KW": [29357, 21050, 47589, 3225], "KY": [6639], "KZ": [41798, 41800, 198138],
+    "LA": [24337, 131267, 135059], "LB": [204429, 42334, 34458, 43824], "LC": [395561],
+    "LI": [25581, 15955, 42162], "LK": [132447, 45489, 18001, 45356], "LR": [328549, 37580, 328196],
+    "LS": [33567], "LT": [210000, 13194, 33922, 15440], "LU": [29467, 24611, 210834, 198290],
+    "LV": [219443, 8194, 47814, 209018], "LY": [37558, 37566, 328733, 329798], "MA": [37738, 218415],
+    "MD": [60514, 35346, 31252, 15836], "ME": [43940, 202644, 208856], "MF": [395916],
+    "MG": [37054, 328411], "MH": [50183, 205009], "MK": [211450, 6821, 215968],
+    "ML": [36864, 30985], "MM": [135589, 135307, 139620], "MN": [141681, 139089, 9484, 45204],
+    "MO": [133613, 47674, 4609], "MP": [9839], "MQ": [51110],
+    "MR": [328997], "MT": [196640, 33874, 50894], "MU": [5536, 328019, 37662, 37100],
+    "MV": [7642, 136238, 136234], "MW": [37294, 36969, 328949], "MZ": [329533, 37697, 30619],
+    "NA": [37009, 329626, 329395], "NC": [56089, 17480, 45345], "NE": [329103],
+    "NG": [30988, 328457, 37088], "NI": [264609, 18840], "NP": [148979, 45845, 55427],
+    "NZ": [133090, 18400, 18119], "OM": [50010, 212661], "PA": [51852, 265867, 263759, 52468],
+    "PE": [269981, 263681, 269938, 272111], "PG": [147024, 139898, 58460, 63945], "PK": [147315, 142127, 140499, 140941],
+    "PR": [23114, 395471, 396055], "PS": [211466, 52145, 15975], "PW": [58932],
+    "PY": [272099, 274909, 270052, 266673], "QA": [48728, 211559], "RE": [37002, 49902],
+    "RS": [15958, 6700, 9125], "RW": [37619, 327708, 36890], "SB": [139609, 24013],
+    "SC": [202959, 213373, 206264], "SD": [15706], "SI": [3212, 48573, 62255, 56635],
+    "SK": [59796, 5578, 29405, 31117], "SL": [209049], "SM": [48345, 199325],
+    "SN": [328259, 37649], "SO": [327732, 37371, 37425], "SR": [272136, 27775, 265822],
+    "SS": [37406, 328614, 329446], "SV": [265780, 267752, 264635], "SX": [27734],
+    "SY": [203862, 214707], "SZ": [19711, 329095], "TD": [327756, 327864],
+    "TG": [24691], "TJ": [51346, 205507, 208592], "TK": [57382, 198147],
+    "TL": [58731], "TM": [205471], "TN": [37709, 37705, 328126, 37492],
+    "TO": [132579], "TT": [5639, 27924, 263222], "TZ": [36930, 33765, 31810, 328895],
+    "UA": [25236, 207513, 21219, 43380], "UG": [328939, 328015, 37273, 37063], "UY": [14234, 19422],
+    "UZ": [208831, 39568, 43533, 28910], "VC": [197528], "VE": [274997, 266809, 21826, 264778],
+    "VG": [40034, 32242, 14694], "VI": [22581, 400741], "VU": [132797, 23959, 43357],
+    "WS": [153053], "ZM": [36962, 328817, 328427], "ZW": [37123, 37204, 31856],
+}
+for _cc, _asns in COLD_ASNS_EXTRA.items():
+    COLD_ASNS[_cc] = COLD_ASNS.get(_cc, []) + _asns
+
 # Territories with no ASN registered locally, but a prefix geolocated
 # there (checked 2027-01-02, IP2Location). Scanned in full, labelled by
 # candidate origin; the trace loc may still show the parent country.
@@ -206,33 +272,73 @@ COLD_PREFIXES = {
     "EH": ["82.196.25.0/24"],
 }
 
+# Cold scan sizing (2027-01-03): literal full scan of every country
+# <=65536 addresses would be ~2.0M candidates (81 such countries after
+# the ASN expansion) - over the 6h Actions job limit at any safe
+# concurrency. So <=65536 countries form the full-scan pool, covered
+# exhaustively in rotating daily slices (no repeats until the pool is
+# done; <=33 days worst case, most far sooner), and larger countries
+# sample 2000/day split evenly across their ASNs so small hosting ASNs
+# are not drowned out by big ISP ranges. Estimated ~318k candidates;
+# at concurrency 300 with the 6s timeout that is ~105 min worst case
+# (every check timing out), inside a 2h budget.
+COLD_SAMPLE = 2000
+COLD_FULL_THRESHOLD = 65536
+COLD_DAILY_SLICE = 1200
+COLD_CONCURRENCY = 300
+
+def cold_country_ips(asn_nets):
+    import datetime
+    totals = [sum(n.num_addresses for n in nets) for nets in asn_nets]
+    total = sum(totals)
+    if total == 0:
+        return []
+    if total <= COLD_FULL_THRESHOLD:
+        ips = sorted({str(net.network_address + i) for nets in asn_nets
+                      for net in nets for i in range(1, net.num_addresses - 1)},
+                     key=lambda s: int(ipaddress.ip_address(s)))
+        if len(ips) <= COLD_DAILY_SLICE:
+            return ips
+        offset = (datetime.date.today().toordinal() * COLD_DAILY_SLICE) % len(ips)
+        return [ips[(offset + i) % len(ips)] for i in range(COLD_DAILY_SLICE)]
+    # Large country: equal share per ASN, leftover redistributed.
+    chosen = set()
+    shares = [COLD_SAMPLE // len(asn_nets)] * len(asn_nets)
+    for i in range(COLD_SAMPLE % len(asn_nets)):
+        shares[i] += 1
+    for nets, share in zip(asn_nets, shares):
+        chosen.update(sample(nets, share))
+    tries = 0
+    while len(chosen) < COLD_SAMPLE and tries < 20:
+        tries += 1
+        for nets in asn_nets:
+            chosen.update(sample(nets, COLD_SAMPLE - len(chosen)))
+            if len(chosen) >= COLD_SAMPLE:
+                break
+    return list(chosen)[:COLD_SAMPLE]
+
 async def cold_scan():
+    import concurrent.futures
+    def fetch_asn(asn):
+        try:
+            data = json.loads(fetch(f"https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS{asn}"))
+            return asn, [ipaddress.ip_network(p["prefix"])
+                         for p in data["data"]["prefixes"] if ":" not in p["prefix"]]
+        except Exception as e:
+            print(f"cold AS{asn}: FAILED {e}")
+            return asn, []
+    all_asns = sorted({a for asns in COLD_ASNS.values() for a in asns})
+    with concurrent.futures.ThreadPoolExecutor(20) as ex:
+        nets_of = dict(ex.map(fetch_asn, all_asns))
     candidates = []
     for cc, asns in COLD_ASNS.items():
-        try:
-            nets = []
-            for asn in asns:
-                data = json.loads(fetch(f"https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS{asn}"))
-                for p in data["data"]["prefixes"]:
-                    if ":" not in p["prefix"]:
-                        nets.append(ipaddress.ip_network(p["prefix"]))
-            total = sum(n.num_addresses for n in nets)
-            if total <= 8192:
-                ips = [str(net.network_address + i) for net in nets
-                       for i in range(1, net.num_addresses - 1)]
-            else:
-                ips = sample(nets, 400)
-            candidates += [(ip, cc) for ip in ips]
-            print(f"cold {cc}: {len(ips)} candidates")
-        except Exception as e:
-            print(f"cold {cc}: FAILED {e}")
+        ips = cold_country_ips([nets_of[a] for a in asns])
+        candidates += [(ip, cc) for ip in ips]
+        print(f"cold {cc}: {len(ips)} candidates")
     for cc, prefixes in COLD_PREFIXES.items():
         nets = [ipaddress.ip_network(p) for p in prefixes]
-        if sum(n.num_addresses for n in nets) <= 8192:
-            ips = [str(net.network_address + i) for net in nets
-                   for i in range(1, net.num_addresses - 1)]
-        else:
-            ips = sample(nets, 400)
+        ips = [str(net.network_address + i) for net in nets
+               for i in range(1, net.num_addresses - 1)]
         candidates += [(ip, cc) for ip in ips]
         print(f"cold {cc} (prefix): {len(ips)} candidates")
     try:
@@ -246,9 +352,9 @@ async def cold_scan():
     candidates = [(ip, cc) for ip, cc in candidates if not (ip in seen or seen.add(ip))]
     random.shuffle(candidates)
     print(f"cold total candidates: {len(candidates)}")
-    # Low concurrency + longer timeout: cold-region links are slow
-    # (known-good Iceland IP took ~6s to connect from the sandbox).
-    sem = asyncio.Semaphore(80)
+    # Longer timeout: cold-region links are slow (known-good Iceland
+    # IP took ~6s to connect from the sandbox). Do not lower it.
+    sem = asyncio.Semaphore(COLD_CONCURRENCY)
     results = await asyncio.gather(*[check(ip, sem, timeout=6) for ip, _ in candidates])
     cc_of = dict(candidates)
     per_cc = collections.Counter()
@@ -312,11 +418,15 @@ async def main():
             kind = "v6" if ":" in r["egress"] else "v4"
             f.write(f"{r['ip']}:443#{r['region']}-{r['colo']}-{kind}\n")
     print(f"qualified: {len(good)}")
-    # Cold-region ProxyIP: runs with every main scan, before the CF weekly gate.
-    try:
-        await cold_scan()
-    except Exception as e:
-        print(f"cold: FAILED {e}")
+    # Cold-region ProxyIP has its own workflow (cold.yml, ONLY_COLD=1);
+    # the main scan skips it via SKIP_COLD so the two never queue up.
+    if os.environ.get("SKIP_COLD"):
+        print("cold: skipped (own workflow)")
+    else:
+        try:
+            await cold_scan()
+        except Exception as e:
+            print(f"cold: FAILED {e}")
     # Cloudflare official ProxyIP: long-lived, rescan weekly only.
     import datetime as _dt
     if _dt.date.today().toordinal() % 7 != 0:
