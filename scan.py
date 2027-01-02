@@ -1,4 +1,4 @@
-import asyncio, ssl, ipaddress, json, random, urllib.request, collections, re, csv, io
+import asyncio, ssl, ipaddress, json, random, urllib.request, collections, re, csv, io, os
 
 CONCURRENCY = 500
 TIMEOUT = 2.5
@@ -110,7 +110,7 @@ PROVIDERS = [
     ("linode", lambda: geofeed("linode", "https://geoip.linode.com/")),
 ] + [(name, asn_provider(name, asns)) for name, asns in ASN_PROVIDERS.items()]
 
-async def check(ip, sem):
+async def check(ip, sem, timeout=TIMEOUT):
     async with sem:
         try:
             ctx = ssl.create_default_context()
@@ -118,9 +118,9 @@ async def check(ip, sem):
             ctx.verify_mode = ssl.CERT_NONE
             reader, writer = await asyncio.wait_for(
                 asyncio.open_connection(ip, 443, ssl=ctx, server_hostname="speed.cloudflare.com"),
-                TIMEOUT)
+                timeout)
             writer.write(b"GET /cdn-cgi/trace HTTP/1.1\r\nHost: speed.cloudflare.com\r\nConnection: close\r\n\r\n")
-            data = await asyncio.wait_for(reader.read(4096), TIMEOUT)
+            data = await asyncio.wait_for(reader.read(4096), timeout)
             writer.close()
             text = data.decode(errors="ignore")
             if "fl=" in text and "ip=" in text:
@@ -131,7 +131,87 @@ async def check(ip, sem):
             pass
     return None
 
+# Cold-region hosting/ISP ASNs, verified 2027-01-02 against RIPEstat
+# country-resource-list (ASN registered in that country). Antarctica skipped:
+# no hosting providers there. Countries whose ASN could not be verified are
+# omitted rather than guessed.
+COLD_ASNS = {
+    "IS": [44925, 200651], "EE": [3249], "LV": [12578], "LT": [8764],
+    "HR": [5391], "BG": [8866], "RS": [8400, 31042], "MT": [12709, 15735],
+    "CY": [6866], "GE": [16010], "AM": [12297], "KZ": [9198, 48716],
+    "UZ": [8193], "KG": [8449], "NP": [17501, 23752], "LK": [9329],
+    "KH": [38623], "MM": [132167, 136255], "BD": [23688], "PK": [17557],
+    "MN": [55805], "MU": [23889], "KE": [33771], "NG": [36873, 29465],
+    "GH": [29614], "TZ": [33791], "UG": [20294], "MA": [36903],
+    "EG": [8452], "JO": [8697], "LB": [9051], "QA": [8781],
+    "KW": [6412], "BH": [5416], "EC": [14420], "PE": [6147],
+    "BO": [27839], "PY": [23201], "UY": [6057], "CR": [3790],
+    "PA": [18809], "JM": [10292], "LU": [6661], "MD": [8926],
+    "ME": [8585], "BA": [20875], "SI": [5603], "SK": [6855],
+    "AZ": [31721], "DO": [6400], "GT": [14754], "BT": [17660],
+    "AD": [6752], "GL": [8818], "BY": [6697], "UA": [6849],
+    "SN": [8346], "CI": [29571], "CM": [15964], "TN": [2609],
+    "ET": [24757], "PG": [17828], "IQ": [21277, 59588], "LY": [21003],
+}
+
+async def cold_scan():
+    candidates = []
+    for cc, asns in COLD_ASNS.items():
+        try:
+            nets = []
+            for asn in asns:
+                data = json.loads(fetch(f"https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS{asn}"))
+                for p in data["data"]["prefixes"]:
+                    if ":" not in p["prefix"]:
+                        nets.append(ipaddress.ip_network(p["prefix"]))
+            total = sum(n.num_addresses for n in nets)
+            if total <= 8192:
+                ips = [str(net.network_address + i) for net in nets
+                       for i in range(1, net.num_addresses - 1)]
+            else:
+                ips = sample(nets, 400)
+            candidates += [(ip, cc) for ip in ips]
+            print(f"cold {cc}: {len(ips)} candidates")
+        except Exception as e:
+            print(f"cold {cc}: FAILED {e}")
+    try:
+        with open("cold.json") as f:
+            for r in json.load(f):
+                candidates.append((r["ip"], r["region"].removeprefix("cold-")))
+        print("cold: previous results rechecked")
+    except Exception:
+        pass
+    seen = set()
+    candidates = [(ip, cc) for ip, cc in candidates if not (ip in seen or seen.add(ip))]
+    random.shuffle(candidates)
+    print(f"cold total candidates: {len(candidates)}")
+    # Low concurrency + longer timeout: cold-region links are slow
+    # (known-good Iceland IP took ~6s to connect from the sandbox).
+    sem = asyncio.Semaphore(80)
+    results = await asyncio.gather(*[check(ip, sem, timeout=6) for ip, _ in candidates])
+    cc_of = dict(candidates)
+    per_cc = collections.Counter()
+    good = []
+    for r in results:
+        if r:
+            cc = cc_of[r["ip"]]
+            if per_cc[cc] < 20:
+                per_cc[cc] += 1
+                r["region"] = f"cold-{cc}"
+                good.append(r)
+    good.sort(key=lambda r: (r["region"], r["ip"]))
+    with open("cold.json", "w") as f:
+        json.dump(good, f, indent=2, ensure_ascii=False)
+    with open("cold.txt", "w") as f:
+        for r in good:
+            kind = "v6" if ":" in r["egress"] else "v4"
+            f.write(f"{r['ip']}:443#{r['region']}-{r['colo']}-{kind}\n")
+    print(f"cold qualified: {len(good)}, countries: {len(per_cc)}, per-country: {dict(sorted(per_cc.items()))}")
+
 async def main():
+    if os.environ.get("ONLY_COLD"):
+        await cold_scan()
+        return
     candidates = []
     for name, fn in PROVIDERS:
         try:
@@ -171,6 +251,11 @@ async def main():
             kind = "v6" if ":" in r["egress"] else "v4"
             f.write(f"{r['ip']}:443#{r['region']}-{r['colo']}-{kind}\n")
     print(f"qualified: {len(good)}")
+    # Cold-region ProxyIP: runs with every main scan, before the CF weekly gate.
+    try:
+        await cold_scan()
+    except Exception as e:
+        print(f"cold: FAILED {e}")
     # Cloudflare official ProxyIP: long-lived, rescan weekly only.
     import datetime as _dt
     if _dt.date.today().toordinal() % 7 != 0:
