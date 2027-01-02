@@ -134,7 +134,8 @@ async def check(ip, sem, timeout=TIMEOUT):
 # Cold-region hosting/ISP ASNs, verified 2027-01-02 against RIPEstat
 # country-resource-list (ASN registered in that country). Antarctica skipped:
 # no hosting providers there. Countries whose ASN could not be verified are
-# omitted rather than guessed.
+# omitted rather than guessed. Expanded 2027-01-02 to the full
+# cold-region list (incl. Macau); every ASN below verified the same way.
 COLD_ASNS = {
     "IS": [44925, 200651], "EE": [3249], "LV": [12578], "LT": [8764],
     "HR": [5391], "BG": [8866], "RS": [8400, 31042], "MT": [12709, 15735],
@@ -152,6 +153,57 @@ COLD_ASNS = {
     "AD": [6752], "GL": [8818], "BY": [6697], "UA": [6849],
     "SN": [8346], "CI": [29571], "CM": [15964], "TN": [2609],
     "ET": [24757], "PG": [17828], "IQ": [21277, 59588], "LY": [21003],
+    "AF": [55424, 38742], "AL": [8553, 31130], "AO": [36881, 17400], "AW": [264645, 11816],
+    "BB": [14813, 35900], "BF": [37073, 25543], "BI": [37336, 25429], "BJ": [328092, 37292],
+    "BM": [3855, 10388], "BN": [10094, 45259], "BS": [18635, 8014], "BW": [37257, 37395],
+    "CF": [329274, 37460], "CG": [327829, 37451], "CV": [37575, 328941], "CW": [27660, 11081],
+    "DJ": [30990, 329140], "DZ": [33779, 329667], "ER": [30987], "FJ": [45349, 9241],
+    "FO": [15389, 20963], "GA": [37616, 328124], "GF": [27806, 263175], "GG": [34738, 8680],
+    "GI": [34803, 8301], "GM": [328488, 329179], "GN": [37430, 328244], "GP": [63351, 17149],
+    "GQ": [37529, 37337], "GU": [9246, 3605], "GW": [327769, 37559], "GY": [52253, 52433],
+    "IM": [15766, 42455], "JE": [13173, 13208], "KM": [328061, 36939], "KY": [16437, 13771],
+    "LA": [17804, 23900], "LI": [35223, 20634], "LR": [37203, 37410], "LS": [328567, 33767],
+    "MC": [6758], "MG": [37037, 37303], "MK": [34547, 34772], "ML": [328253, 21271],
+    "MO": [136793, 136167], "MQ": [20776, 48252], "MR": [29544, 37508], "MV": [24016, 55944],
+    "MW": [37098, 36913], "MZ": [37489, 36865], "NA": [329067, 36877], "NC": [18200, 134405],
+    "NE": [37205, 37385], "NZ": [4049, 4648], "OM": [201684, 205171], "PF": [138179, 55943],
+    "PR": [6208, 11367], "RE": [34306, 327697], "RW": [22690, 37006], "SB": [132468, 45891],
+    "SC": [43180, 37343], "SD": [37211, 33788], "SL": [328258, 327990], "SM": [15433, 196874],
+    "SO": [327768, 328250], "SR": [263799, 52398], "SS": [328605, 327786], "ST": [328191, 327725],
+    "SZ": [32398, 37510], "TD": [328604, 327975], "TG": [37229, 30982], "TJ": [8847, 44027],
+    "TM": [51495, 20661], "TO": [38201, 38198], "TT": [26317, 61478], "VI": [400099, 393275],
+    "VU": [45935, 9249], "WS": [38227, 38800], "YE": [30873, 12486], "YT": [37614],
+    "ZM": [37146, 36959], "ZW": [37184, 37183],
+    # Added 2027-01-02 (second cold-region batch, incl. IO): same RIPEstat
+    # verification; ASNs with no announced IPv4 prefixes dropped. No ASN
+    # registered in CX/CC/SJ/EH/UM/BV/TF/HM (served via AU/NO/MA/US), so
+    # those are omitted. XK AS21246 = IPKO (Kosovo, registered elsewhere);
+    # SH AS210841 = Sure St Helena (registered FK).
+    "CU": [27725, 11960], "VE": [8048], "HN": [22869, 7727], "NI": [25607],
+    "SV": [16906], "BZ": [10269, 28094], "HT": [27759, 27653], "TL": [38077, 133606],
+    "XK": [21246], "VA": [8978], "KI": [132486], "NR": [55722, 140504],
+    "TV": [23917], "PW": [17893], "MH": [24439, 154410], "FM": [38875, 45193],
+    "CK": [10131], "NU": [55885], "TK": [55523], "WF": [45879],
+    "NF": [45168], "AG": [19246, 11594], "LC": [15344, 33582], "GD": [46650],
+    "VC": [46408], "KN": [36290], "DM": [11139], "MS": [398821],
+    "VG": [22069, 9142], "AI": [2740, 32338], "MF": [393894, 988], "SX": [27781, 262181],
+    "BQ": [27745, 28104], "FK": [204649], "SH": [210841], "AX": [41878],
+    "PM": [3695], "IR": [8868, 3263], "SY": [48065], "KP": [131279],
+    "CD": [37447, 37414], "PS": [12975, 12754], "TC": [22933, 394311], "AS": [9751, 23657],
+    "MP": [7131], "BL": [399642], "GS": [207270], "IO": [17458],
+}
+
+# Territories with no ASN registered locally, but a prefix geolocated
+# there (checked 2027-01-02, IP2Location). Scanned in full, labelled by
+# candidate origin; the trace loc may still show the parent country.
+# CX: 203.29.114.36/.37 Flying Fish Cove, AS152175 Sat One (AU).
+# SJ: 212.105.148.0/23 Starlink, Longyearbyen (512 IPs).
+# EH: 82.196.25.188/.189 Laayoune, AS30781 Free Pro (FR).
+# CC: none found - only fake-geo CDN/WARP single IPs, no ISP prefix.
+COLD_PREFIXES = {
+    "CX": ["203.29.114.0/24"],
+    "SJ": ["212.105.148.0/23"],
+    "EH": ["82.196.25.0/24"],
 }
 
 async def cold_scan():
@@ -174,6 +226,15 @@ async def cold_scan():
             print(f"cold {cc}: {len(ips)} candidates")
         except Exception as e:
             print(f"cold {cc}: FAILED {e}")
+    for cc, prefixes in COLD_PREFIXES.items():
+        nets = [ipaddress.ip_network(p) for p in prefixes]
+        if sum(n.num_addresses for n in nets) <= 8192:
+            ips = [str(net.network_address + i) for net in nets
+                   for i in range(1, net.num_addresses - 1)]
+        else:
+            ips = sample(nets, 400)
+        candidates += [(ip, cc) for ip in ips]
+        print(f"cold {cc} (prefix): {len(ips)} candidates")
     try:
         with open("cold.json") as f:
             for r in json.load(f):
